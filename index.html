@@ -10,38 +10,53 @@
         
         body {
             font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at center, #1a1a2e 0%, #16213e 100%);
+            background-color: #0f172a;
+            /* Robotic Icon Tiled Background */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 12v-2m0 0V8m0 2h-4m4 0h4m-8 12h8m-8 4h8M22 14h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H22a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2zm2 4h2m8 0h2' stroke='%23334155' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='20' r='1' fill='%23334155'/%3E%3Ccircle cx='35' cy='20' r='1' fill='%23334155'/%3E%3C/svg%3E");
             color: white;
             overflow-x: hidden;
             min-height: 100vh;
         }
 
         .logic-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 146, 60, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
             transition: all 0.3s ease;
         }
 
+        .logic-card:hover {
+            border-color: rgba(251, 146, 60, 0.4);
+        }
+
         .drop-zone {
-            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border: 2px dashed rgba(255, 255, 255, 0.2);
             min-height: 50px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
             transition: all 0.2s;
         }
 
         .drop-zone.active {
             border-color: #fb923c;
-            background: rgba(251, 146, 60, 0.1);
+            background: rgba(251, 146, 60, 0.15);
+            transform: scale(1.02);
         }
 
         .draggable {
             cursor: grab;
             user-select: none;
-            transition: transform 0.2s;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .draggable:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
         }
 
         .draggable:active {
@@ -50,27 +65,24 @@
         }
 
         .success-glow {
-            box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
-            border-color: #22c55e !important;
+            box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);
+            border: 2px solid #22c55e !important;
+            background: rgba(34, 197, 94, 0.1) !important;
         }
 
         .formula-box {
-            background: linear-gradient(90deg, #fb923c 0%, #f97316 100%);
-            color: white;
-            padding: 1rem;
-            border-radius: 12px;
-            text-align: center;
-            font-weight: 800;
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            box-shadow: 0 4px 15px rgba(234, 88, 12, 0.4);
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
+        @keyframes pulse-border {
+            0% { border-color: rgba(251, 146, 60, 0.2); }
+            50% { border-color: rgba(251, 146, 60, 0.6); }
+            100% { border-color: rgba(251, 146, 60, 0.2); }
         }
 
-        .level-complete {
-            animation: pulse 0.5s ease-in-out;
+        .main-panel {
+            animation: pulse-border 4s infinite ease-in-out;
         }
 
         #audio-status {
@@ -78,62 +90,73 @@
             bottom: 10px;
             right: 10px;
             font-size: 10px;
-            color: rgba(255,255,255,0.3);
+            padding: 4px 8px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 4px;
+            color: rgba(255,255,255,0.5);
+            pointer-events: none;
         }
     </style>
 </head>
 <body class="p-4 md:p-8">
-    <div id="game-container" class="max-w-4xl mx-auto">
+    <div id="game-container" class="max-w-4xl mx-auto relative">
         <!-- Header -->
-        <div class="flex justify-between items-center mb-8">
-            <div>
-                <h1 class="text-3xl font-black tracking-tight text-orange-400">LOGIC QUEST</h1>
-                <p class="text-slate-400">Mastering the Reasoning Technique</p>
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+            <div class="text-center md:text-left">
+                <h1 class="text-4xl font-black tracking-tighter text-orange-500 drop-shadow-sm">LOGIC QUEST</h1>
+                <p class="text-slate-400 font-medium italic">Robotics Unification Interface v2.0</p>
             </div>
-            <div class="text-right">
-                <div class="text-sm uppercase tracking-widest text-slate-500">Progress</div>
-                <div id="level-indicator" class="text-xl font-bold">Level 1: Pattern Matching</div>
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700 text-center min-w-[200px]">
+                <div class="text-xs uppercase tracking-widest text-slate-500 mb-1">System Status</div>
+                <div id="level-indicator" class="text-lg font-bold text-orange-400">Level 1: Pattern Matching</div>
             </div>
         </div>
 
         <!-- Formula Guide -->
         <div id="formula-guide" class="mb-8 hidden">
-            <div class="flex items-center justify-center space-x-4 text-lg font-bold">
-                <span class="px-4 py-2 bg-yellow-600/20 border border-yellow-500 rounded text-yellow-400">Pattern Matching</span>
-                <span>+</span>
-                <span class="px-4 py-2 bg-green-600/20 border border-green-500 rounded text-green-400">Instantiation</span>
-                <span>=</span>
-                <span class="px-4 py-2 bg-blue-600/20 border border-blue-500 rounded text-blue-400">Unification</span>
+            <div class="flex flex-wrap items-center justify-center gap-3 text-sm md:text-lg font-bold">
+                <span class="px-3 py-1.5 bg-yellow-600/20 border border-yellow-500/50 rounded-lg text-yellow-400">Pattern Matching</span>
+                <span class="text-slate-500">+</span>
+                <span class="px-3 py-1.5 bg-green-600/20 border border-green-500/50 rounded-lg text-green-400">Instantiation</span>
+                <span class="text-slate-500">=</span>
+                <span class="px-3 py-1.5 bg-orange-600/20 border border-orange-500 rounded-lg text-orange-400 shadow-[0_0_10px_rgba(251,146,60,0.2)]">Unification</span>
             </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Left Sidebar -->
             <div class="md:col-span-1 space-y-4">
-                <div class="logic-card p-6 rounded-2xl">
-                    <h3 id="stage-title" class="text-xl font-bold mb-2 text-orange-300">Phase 1</h3>
+                <div class="logic-card p-6 rounded-2xl border-l-4 border-l-orange-500">
+                    <h3 id="stage-title" class="text-xl font-bold mb-2 text-orange-400">Phase 1</h3>
                     <p id="stage-desc" class="text-sm text-slate-300 leading-relaxed">
                         Find the identical symbol or predicate.
                     </p>
                 </div>
                 
                 <div class="logic-card p-6 rounded-2xl">
-                    <h4 class="text-xs uppercase tracking-widest text-slate-500 mb-4">Inventory</h4>
+                    <h4 class="text-xs uppercase tracking-widest text-slate-500 mb-4 font-bold flex items-center">
+                        <span class="w-2 h-2 bg-orange-500 rounded-full mr-2"></span> Logic Modules
+                    </h4>
                     <div id="inventory" class="flex flex-wrap gap-3"></div>
                 </div>
             </div>
 
+            <!-- Main Puzzle Area -->
             <div class="md:col-span-2">
-                <div class="logic-card p-8 rounded-3xl min-h-[400px] flex flex-col justify-center border-t-4 border-t-orange-500">
-                    <div id="puzzle-area" class="space-y-8"></div>
+                <div class="logic-card main-panel p-8 rounded-3xl min-h-[420px] flex flex-col justify-center relative overflow-hidden">
+                    <!-- Subtle background glow -->
+                    <div class="absolute -top-24 -right-24 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl"></div>
                     
-                    <div id="feedback" class="mt-8 text-center min-h-[24px] font-semibold"></div>
+                    <div id="puzzle-area" class="relative z-10 space-y-8"></div>
                     
-                    <div class="flex flex-col space-y-3 mt-6">
-                        <button id="submit-btn" onclick="checkLogic()" class="w-full py-4 bg-slate-700 hover:bg-slate-600 rounded-xl font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-                            SUBMIT LOGIC
+                    <div id="feedback" class="mt-8 text-center min-h-[28px] font-bold text-lg tracking-wide"></div>
+                    
+                    <div class="flex flex-col space-y-3 mt-6 relative z-10">
+                        <button id="submit-btn" onclick="checkLogic()" class="w-full py-4 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-black transition-all border border-slate-600 shadow-lg disabled:opacity-30 disabled:cursor-not-allowed uppercase tracking-widest">
+                            Run Unification
                         </button>
-                        <button id="next-btn" onclick="nextLevel()" class="hidden w-full py-4 bg-orange-500 hover:bg-orange-600 rounded-xl font-bold transition-all transform hover:scale-[1.02]">
-                            CONTINUE QUEST
+                        <button id="next-btn" onclick="nextLevel()" class="hidden w-full py-4 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-black transition-all transform hover:scale-[1.02] shadow-[0_0_20px_rgba(249,115,22,0.4)] uppercase tracking-widest">
+                            Proceed to Next Sector
                         </button>
                     </div>
                 </div>
@@ -141,33 +164,40 @@
         </div>
     </div>
 
-    <div id="win-screen" class="fixed inset-0 bg-slate-950/90 hidden flex-col items-center justify-center z-50 p-6 text-center">
-        <h2 class="text-6xl font-black text-orange-500 mb-4">LOGIC MASTER</h2>
-        <p class="text-xl text-slate-300 mb-8 max-w-md">You've mastered Unification!</p>
-        <div class="formula-box text-2xl mb-8">
+    <!-- Final Victory Screen -->
+    <div id="win-screen" class="fixed inset-0 bg-slate-950/95 hidden flex-col items-center justify-center z-50 p-6 text-center">
+        <div class="mb-6 p-4 bg-orange-500/20 rounded-full border-2 border-orange-500 animate-bounce">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h2 class="text-6xl font-black text-white mb-2 tracking-tighter">UNIFICATION COMPLETE</h2>
+        <p class="text-xl text-slate-400 mb-10 max-w-md font-medium">You have successfully synchronized all robotic logic protocols.</p>
+        <div class="formula-box text-white px-8 py-4 rounded-2xl text-2xl font-black mb-10 border border-white/20">
             Pattern Matching + Instantiation = Unification
         </div>
-        <button onclick="location.reload()" class="px-8 py-4 bg-white text-slate-950 rounded-full font-bold hover:bg-orange-400 transition-colors">
-            PLAY AGAIN
+        <button onclick="location.reload()" class="px-10 py-5 bg-white text-slate-950 rounded-2xl font-black hover:bg-orange-500 hover:text-white transition-all transform hover:scale-105 shadow-2xl">
+            RESTART SYSTEM
         </button>
     </div>
 
-    <div id="audio-status">Initializing Audio...</div>
+    <div id="audio-status">Initializing Sound...</div>
 
     <script>
-        const apiKey = "";
+        const apiKey = ""; // Leave empty for GitHub fallback
         const levels = [
             {
                 id: 1,
                 title: "Pattern Matching",
                 subtitle: "Level 1: Symbol Identification",
-                desc: "Identify the identical predicate to complete the match.",
+                desc: "Robots need identical predicates to communicate. Match the target logic.",
                 puzzleHtml: `
-                    <div class="text-center space-y-6">
-                        <div class="text-2xl font-mono text-slate-400">Target: <span class="text-white">Likes(Robot, Oil)</span></div>
+                    <div class="text-center space-y-8">
+                        <div class="inline-block p-4 bg-slate-900 rounded-xl border border-slate-700">
+                            <div class="text-xs uppercase text-slate-500 mb-2 font-bold tracking-widest">Target Protocol</div>
+                            <div class="text-3xl font-mono text-white">Likes<span class="text-orange-400">(</span>Robot, Oil<span class="text-orange-400">)</span></div>
+                        </div>
                         <div class="flex items-center justify-center space-x-4">
-                            <div id="drop-1" class="drop-zone w-48 h-12" data-target="Likes"></div>
-                            <div class="text-xl">(Robot, Oil)</div>
+                            <div id="drop-1" class="drop-zone w-48 h-14 text-xl font-bold font-mono" data-target="Likes"></div>
+                            <div class="text-2xl font-mono text-slate-400">(Robot, Oil)</div>
                         </div>
                     </div>
                 `,
@@ -178,13 +208,16 @@
                 id: 2,
                 title: "Instantiation",
                 subtitle: "Level 2: Variable Replacement",
-                desc: "Replace the variable 'x' with a constant.",
+                desc: "Replace the 'x' variable with a specific constant to satisfy the rule.",
                 puzzleHtml: `
-                    <div class="text-center space-y-6">
-                        <div class="text-xl bg-slate-800 p-4 rounded">Rule: IsHuman(x) → NeedsOxygen(x)</div>
-                        <div class="flex items-center justify-center space-x-4">
-                            <div class="text-xl">Instantiate x with:</div>
-                            <div id="drop-1" class="drop-zone w-40 h-12" data-target="Socrates"></div>
+                    <div class="text-center space-y-8">
+                        <div class="p-6 bg-slate-900 rounded-2xl border border-slate-700 shadow-inner">
+                            <div class="text-xs uppercase text-slate-500 mb-2 font-bold">Inference Rule</div>
+                            <div class="text-2xl font-mono text-white italic">IsHuman(x) → NeedsOxygen(x)</div>
+                        </div>
+                        <div class="flex flex-col items-center space-y-4">
+                            <div class="text-slate-400 font-bold uppercase text-xs tracking-widest">Assign Constant to [x]</div>
+                            <div id="drop-1" class="drop-zone w-56 h-14 text-xl font-bold font-mono" data-target="Socrates"></div>
                         </div>
                     </div>
                 `,
@@ -194,47 +227,73 @@
             {
                 id: 3,
                 title: "Unification",
-                subtitle: "Final Challenge: The Formula",
-                desc: "Combine both pattern matching and instantiation.",
+                subtitle: "Level 3: The Formula",
+                desc: "Align both statements by finding the correct predicate and constant.",
                 puzzleHtml: `
                     <div class="text-center space-y-6">
-                        <div class="grid grid-cols-2 gap-4">
-                            <div class="p-4 bg-blue-900/20 rounded border border-blue-500/30 font-mono">P(John, y)</div>
-                            <div class="p-4 bg-orange-900/20 rounded border border-orange-500/30 font-mono">x(John, Pizza)</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 bg-blue-500/10 rounded-xl border border-blue-500/30 font-mono text-blue-300">P(John, y)</div>
+                            <div class="p-4 bg-orange-500/10 rounded-xl border border-orange-500/30 font-mono text-orange-300">x(John, Pizza)</div>
                         </div>
-                        <div class="space-y-4 pt-4">
-                            <div class="flex items-center justify-between bg-slate-800 p-3 rounded">
-                                <span>x = </span><div id="drop-1" class="drop-zone w-24 h-10" data-target="P"></div>
+                        <div class="space-y-4 pt-6 max-w-xs mx-auto">
+                            <div class="flex items-center justify-between bg-slate-900/60 p-4 rounded-xl border border-white/5">
+                                <span class="font-mono text-orange-400 font-bold">x = </span>
+                                <div id="drop-1" class="drop-zone w-32 h-12 font-bold" data-target="P"></div>
                             </div>
-                            <div class="flex items-center justify-between bg-slate-800 p-3 rounded">
-                                <span>y = </span><div id="drop-2" class="drop-zone w-24 h-10" data-target="Pizza"></div>
+                            <div class="flex items-center justify-between bg-slate-900/60 p-4 rounded-xl border border-white/5">
+                                <span class="font-mono text-blue-400 font-bold">y = </span>
+                                <div id="drop-2" class="drop-zone w-32 h-12 font-bold" data-target="Pizza"></div>
                             </div>
                         </div>
                     </div>
                 `,
                 items: ["P", "Q", "Pizza", "Apple"],
                 validate: () => document.getElementById('drop-1').innerText.trim() === "P" && document.getElementById('drop-2').innerText.trim() === "Pizza"
+            },
+            {
+                id: 4,
+                title: "Advanced Logic",
+                subtitle: "Level 4: Recursive Unification",
+                desc: "Solve for interlocking variables to achieve global unification.",
+                puzzleHtml: `
+                    <div class="text-center space-y-6">
+                        <div class="space-y-3">
+                            <div class="p-4 bg-slate-800 rounded-xl border border-slate-700 font-mono text-sm shadow-lg">A: Parent(<span class="text-orange-400">x</span>, John)</div>
+                            <div class="p-4 bg-slate-800 rounded-xl border border-slate-700 font-mono text-sm shadow-lg">B: Parent(Mary, <span class="text-blue-400">y</span>)</div>
+                        </div>
+                        <div class="space-y-4 pt-4 max-w-xs mx-auto">
+                            <div class="flex items-center justify-between bg-slate-900/80 p-4 rounded-xl border border-orange-500/20">
+                                <span class="text-orange-400 font-black">x:</span>
+                                <div id="drop-1" class="drop-zone w-36 h-12 font-bold"></div>
+                            </div>
+                            <div class="flex items-center justify-between bg-slate-900/80 p-4 rounded-xl border border-blue-500/20">
+                                <span class="text-blue-400 font-black">y:</span>
+                                <div id="drop-2" class="drop-zone w-36 h-12 font-bold"></div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                items: ["Mary", "John", "Parent", "x", "y"],
+                validate: () => document.getElementById('drop-1').innerText.trim() === "Mary" && document.getElementById('drop-2').innerText.trim() === "John"
             }
         ];
 
         let currentLevelIndex = 0;
         let draggedItem = null;
-        
-        // Cache for pre-generated audio
-        const audioCache = {
-            success: null,
-            fail: null
-        };
+        const audioCache = { success: null, fail: null };
 
-        // Initialize audio by pre-fetching voice lines
         async function preloadAudio() {
+            const statusEl = document.getElementById('audio-status');
+            if (!apiKey) {
+                statusEl.innerText = "Audio: Browser Mode";
+                return;
+            }
             try {
                 audioCache.success = await fetchAudioData("Say excitedly: Well done!");
                 audioCache.fail = await fetchAudioData("Say in an encouraging way: Try again!");
-                document.getElementById('audio-status').innerText = "Audio Ready";
+                statusEl.innerText = "Audio: AI Mode Ready";
             } catch (err) {
-                console.error("Failed to preload audio", err);
-                document.getElementById('audio-status').innerText = "Audio Error";
+                statusEl.innerText = "Audio: Browser Mode";
             }
         }
 
@@ -251,9 +310,17 @@
                 })
             });
             const result = await response.json();
+            if (!result.candidates) throw new Error();
             const pcmData = result.candidates[0].content.parts[0].inlineData.data;
             const audioUrl = pcmToWavUrl(pcmData, 24000);
             return new Audio(audioUrl);
+        }
+
+        function speakFallback(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 1.1;
+            utterance.pitch = 1.2;
+            window.speechSynthesis.speak(utterance);
         }
 
         function pcmToWavUrl(base64Pcm, sampleRate) {
@@ -264,43 +331,33 @@
             const wavHeader = new ArrayBuffer(44);
             const view = new DataView(wavHeader);
             const writeString = (offset, string) => { for (let i = 0; i < string.length; i++) view.setUint8(offset + i, string.charCodeAt(i)); };
-            writeString(0, 'RIFF');
-            view.setUint32(4, 36 + len, true);
-            writeString(8, 'WAVE');
-            writeString(12, 'fmt ');
-            view.setUint32(16, 16, true);
-            view.setUint16(20, 1, true);
-            view.setUint16(22, 1, true);
-            view.setUint32(24, sampleRate, true);
-            view.setUint32(28, sampleRate * 2, true);
-            view.setUint16(32, 2, true);
-            view.setUint16(34, 16, true);
-            writeString(36, 'data');
+            writeString(0, 'RIFF'); view.setUint32(4, 36 + len, true); writeString(8, 'WAVE'); writeString(12, 'fmt ');
+            view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true); view.setUint16(34, 16, true); writeString(36, 'data');
             view.setUint32(40, len, true);
             const combined = new Uint8Array(44 + len);
-            combined.set(new Uint8Array(wavHeader), 0);
-            combined.set(bytes, 44);
+            combined.set(new Uint8Array(wavHeader), 0); combined.set(bytes, 44);
             return URL.createObjectURL(new Blob([combined], { type: 'audio/wav' }));
         }
 
         function playApplause() {
             const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            for (let i = 0; i < 20; i++) {
+            for (let i = 0; i < 25; i++) {
                 setTimeout(() => {
                     const noise = audioCtx.createBufferSource();
-                    const buffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.5, audioCtx.sampleRate);
+                    const buffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.4, audioCtx.sampleRate);
                     const data = buffer.getChannelData(0);
                     for (let j = 0; j < data.length; j++) data[j] = Math.random() * 2 - 1;
                     noise.buffer = buffer;
                     const filter = audioCtx.createBiquadFilter();
-                    filter.type = 'bandpass';
-                    filter.frequency.value = 800 + Math.random() * 1200;
+                    filter.type = 'bandpass'; filter.frequency.value = 600 + Math.random() * 1500;
                     const gain = audioCtx.createGain();
-                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
                     noise.connect(filter).connect(gain).connect(audioCtx.destination);
                     noise.start();
-                }, i * 50);
+                }, i * 60);
             }
         }
 
@@ -314,16 +371,15 @@
             document.getElementById('next-btn').classList.add('hidden');
             document.getElementById('submit-btn').classList.remove('hidden');
             document.getElementById('submit-btn').disabled = true;
-            document.getElementById('submit-btn').innerText = "SUBMIT LOGIC";
-            document.getElementById('submit-btn').className = "w-full py-4 bg-slate-700 hover:bg-slate-600 rounded-xl font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed";
+            document.getElementById('submit-btn').innerText = "Run Unification";
 
-            if(currentLevelIndex === 2) document.getElementById('formula-guide').classList.remove('hidden');
+            if(currentLevelIndex >= 2) document.getElementById('formula-guide').classList.remove('hidden');
 
             const inv = document.getElementById('inventory');
             inv.innerHTML = "";
             level.items.forEach(item => {
                 const el = document.createElement('div');
-                el.className = "draggable bg-white text-slate-950 px-4 py-2 rounded-lg font-bold shadow-lg";
+                el.className = "draggable bg-white text-slate-950 px-5 py-2.5 rounded-xl font-black shadow-lg text-sm border-b-4 border-slate-300";
                 el.innerText = item;
                 el.draggable = true;
                 el.addEventListener('dragstart', (e) => draggedItem = e.target);
@@ -343,40 +399,33 @@
             const zone = e.target.closest('.drop-zone');
             zone.classList.remove('active');
             zone.innerText = draggedItem.innerText;
-            zone.classList.add('bg-orange-500/20');
+            zone.className = "drop-zone w-full h-full font-mono text-orange-400 font-bold flex items-center justify-center bg-orange-500/10 border-orange-500/50 rounded-lg";
             
             const zones = document.querySelectorAll('.drop-zone');
-            const allFilled = Array.from(zones).every(z => z.innerText.trim() !== "");
-            
-            if (allFilled) {
+            if (Array.from(zones).every(z => z.innerText.trim() !== "")) {
                 document.getElementById('submit-btn').disabled = false;
-                document.getElementById('submit-btn').classList.replace('bg-slate-700', 'bg-orange-500');
+                document.getElementById('submit-btn').classList.replace('bg-slate-800', 'bg-orange-500');
+                document.getElementById('submit-btn').classList.replace('border-slate-600', 'border-white/20');
             }
         }
 
         function checkLogic() {
             const level = levels[currentLevelIndex];
             if (level.validate()) {
-                // Play from cache immediately
-                if(audioCache.success) {
-                    audioCache.success.currentTime = 0;
-                    audioCache.success.play();
-                }
+                if(audioCache.success) { audioCache.success.currentTime = 0; audioCache.success.play(); }
+                else speakFallback("Well done!");
                 showSuccess();
             } else {
-                // Play from cache immediately
-                if(audioCache.fail) {
-                    audioCache.fail.currentTime = 0;
-                    audioCache.fail.play();
-                }
+                if(audioCache.fail) { audioCache.fail.currentTime = 0; audioCache.fail.play(); }
+                else speakFallback("Try again!");
                 showError();
             }
         }
 
         function showSuccess() {
             const fb = document.getElementById('feedback');
-            fb.innerText = "✓ Well Done! Logic Confirmed.";
-            fb.className = "mt-8 text-center font-bold text-green-400";
+            fb.innerText = "PROTOCOL SYNCHRONIZED";
+            fb.className = "mt-8 text-center font-black text-green-400 tracking-widest";
             document.querySelectorAll('.drop-zone').forEach(z => z.classList.add('success-glow'));
             document.getElementById('next-btn').classList.remove('hidden');
             document.getElementById('submit-btn').classList.add('hidden');
@@ -385,10 +434,10 @@
 
         function showError() {
             const fb = document.getElementById('feedback');
-            fb.innerText = "✗ Try again! Pattern match failed.";
-            fb.className = "mt-8 text-center font-bold text-red-400";
-            fb.classList.add('animate-bounce');
-            setTimeout(() => fb.classList.remove('animate-bounce'), 1000);
+            fb.innerText = "LOGIC MISMATCH DETECTED";
+            fb.className = "mt-8 text-center font-black text-red-500 tracking-widest";
+            fb.classList.add('animate-pulse');
+            setTimeout(() => fb.classList.remove('animate-pulse'), 1000);
         }
 
         function nextLevel() {
@@ -398,13 +447,12 @@
             } else {
                 document.getElementById('win-screen').classList.remove('hidden');
                 document.getElementById('win-screen').classList.add('flex');
-                playApplause();
             }
         }
 
         window.onload = () => {
             initLevel();
-            preloadAudio(); // Start loading audio assets immediately
+            preloadAudio();
         };
     </script>
 </body>
